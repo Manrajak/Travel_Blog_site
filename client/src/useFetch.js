@@ -13,8 +13,7 @@ const useFetch = (url) => {
             setLoading(true);
             try {
 
-                // const res = await axios.get(url)
-                const res = await axios.get(`http://localhost:5500/api${url}`)
+                const res = await axios.get(`${process.env.REACT_APP_API_BASE || "http://localhost:5500/api"}${url}`)
                 
                 setData(res.data);
             } catch (err) {
@@ -28,7 +27,7 @@ const useFetch = (url) => {
     const reFetch = async () => {
         setLoading(true);
         try {
-            const res = await axios.get(url)
+            const res = await axios.get(`${process.env.REACT_APP_API_BASE || "http://localhost:5500/api"}${url}`)
 
             setData(res.data);
         } catch (err) {

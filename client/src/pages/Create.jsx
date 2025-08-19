@@ -59,7 +59,7 @@ const Create = () => {
         }
 
         try {
-            const response = await axios.post('http://localhost:5500/api/entries/',
+            const response = await axios.post(`${process.env.REACT_APP_API_BASE || 'http://localhost:5500/api'}/entries/`,
                 newEntry, {
                 withCredentials: false
             })

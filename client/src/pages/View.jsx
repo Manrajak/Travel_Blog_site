@@ -35,7 +35,7 @@ const View = () => {
     const handleDelete = async (id) => {
         try {
 
-            await axios.delete(`http://localhost:5500/api/entries/${data._id}`)
+            await axios.delete(`${process.env.REACT_APP_API_BASE || "http://localhost:5500/api"}/entries/${data._id}`)
 
             navigate('/')
         } catch (err) {

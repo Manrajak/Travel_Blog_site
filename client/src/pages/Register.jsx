@@ -53,7 +53,7 @@ function Register() {
                     profilePicture: url,
                 };
 
-                await axios.post("http://localhost:5500/api/users/register",
+                await axios.post(`${process.env.REACT_APP_API_BASE || 'http://localhost:5500/api'}/users/register`,
                     newUser, { withcredentials: false })
 
                 navigate("/login");
@@ -62,7 +62,7 @@ function Register() {
             }
         } else {
             try {
-                await axios.post("http://localhost:5500/api/users/register",
+                await axios.post(`${process.env.REACT_APP_API_BASE || 'http://localhost:5500/api'}/users/register`,
                     info, { withcredentials: false })
 
                 navigate("/login");
